@@ -1,0 +1,653 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Palmea Conciergerie</title>
+<meta name="description" content="Palmea, la conciergerie Airbnb 100 % en ligne et accessible de la Côte d'Azur, à Cannes et Mandelieu. Estimation gratuite, 20 % de commission, sans engagement.">
+<link rel="stylesheet" href="fonts.css">
+<style>
+/* VOICE  hôtelier, discret, sûr de lui
+   IDEA   la brochure d'une maison de location haut de gamme, dont la seule nouveauté est de se faire entièrement en ligne
+   PICTURE la photographie du Suquet, en pleine page puis en détails
+   COLOUR crème, vert pin profond, filets dorés soleil
+   TYPE   Cormorant Garamond léger + Jost */
+:root{color-scheme:light;--pin:#1E4D45;--nuit:#132C28;--creme:#FAF7F1;--sable:#F1E9DC;--or:#C9925A;--encre:#22201D;--gris:#6A6157;--filet:#E3D9C9}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--creme);color:var(--encre);font:300 17px/1.75 'Jost',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+input,select,button{font:inherit}
+:focus-visible{outline:1px solid var(--or);outline-offset:4px}
+img{display:block;width:100%;height:100%;object-fit:cover}
+.serif{font-family:'Cormorant Garamond',Georgia,serif;font-weight:300}
+.wrap{width:100%;max-width:1320px;margin:0 auto;padding:0 clamp(22px,5vw,64px)}
+.sur{font-size:12px;font-weight:400;letter-spacing:.32em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:54px;padding:0 34px;border:1px solid currentColor;background:transparent;color:inherit;text-decoration:none;cursor:pointer;font-size:12px;font-weight:400;letter-spacing:.28em;text-transform:uppercase;transition:background .35s,color .35s}
+.btn-plein{background:var(--creme);color:var(--nuit);border-color:var(--creme)}
+.btn-plein:hover{background:transparent;color:var(--creme)}
+.btn-ligne:hover{background:var(--creme);color:var(--nuit)}
+.btn-pin{background:var(--pin);color:var(--creme);border-color:var(--pin)}
+.btn-pin:hover{background:var(--nuit);border-color:var(--nuit)}
+.fade{opacity:0;transform:translateY(22px);transition:opacity 1.1s ease,transform 1.1s ease}
+.fade.vu{opacity:1;transform:none}
+
+/* Couverture */
+.couv{position:relative;min-height:100vh;min-height:100svh;color:var(--creme);display:flex;flex-direction:column;overflow:hidden}
+.couv>img{position:absolute;inset:0;object-position:center 62%;transform:scale(1.04);animation:respire 14s ease-out forwards}
+.couv::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(19,44,40,.86) 0%,rgba(19,44,40,.55) 50%,rgba(19,44,40,.25) 100%)}
+.couv>*:not(img){position:relative;z-index:1}
+@keyframes respire{to{transform:scale(1)}}
+.haut{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding-top:30px;padding-bottom:30px}
+.haut nav{display:flex;gap:34px}
+.haut nav a{text-decoration:none}
+.haut nav a:hover{text-decoration:underline;text-underline-offset:8px;text-decoration-thickness:1px}
+.marque{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none}
+.marque b{font:300 34px/1 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;padding-left:.18em}
+.marque span{font-size:9px;letter-spacing:.45em;text-transform:uppercase;padding-left:.45em;opacity:.85}
+.haut .droite{justify-self:end}
+.centre{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:30px;padding-top:20px;padding-bottom:40px}
+.couv h1{margin:0;font-size:clamp(46px,7vw,104px);line-height:1;letter-spacing:-.01em;max-width:13ch}
+.couv h1 em{font-style:italic}
+.couv .chapo{margin:0;max-width:540px;font-size:clamp(16px,1.5vw,19px);color:#EFE7DA}
+.actions{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+.defile{border-top:1px solid rgba(250,247,241,.28);overflow:hidden;white-space:nowrap}
+.defile div{display:inline-flex;gap:56px;padding:20px 0;animation:defile 40s linear infinite}
+.defile span{display:inline-flex;align-items:center;gap:56px}
+.defile span::after{content:"";width:5px;height:5px;border-radius:50%;background:var(--or)}
+@keyframes defile{to{transform:translateX(-50%)}}
+
+/* Manifeste */
+.manif{padding:clamp(110px,14vw,200px) 0;text-align:center}
+.manif .sur{color:var(--or)}
+.manif p.grand{margin:34px auto 0;max-width:22ch;font:300 clamp(34px,4.4vw,62px)/1.2 'Cormorant Garamond',serif;color:var(--pin)}
+.manif p.grand em{color:var(--or)}
+.filet{width:1px;height:90px;background:var(--or);margin:56px auto 0}
+
+/* 100 % en ligne */
+.ligne{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:92vh;background:var(--sable)}
+.ligne figure{margin:0;position:relative;min-height:520px}
+.ligne .texte{padding:clamp(60px,8vw,130px) clamp(24px,6vw,110px);display:flex;flex-direction:column;justify-content:center}
+.ligne .sur{color:var(--or)}
+.ligne h2{margin:22px 0 0;font-size:clamp(40px,4.8vw,72px);line-height:1.02;color:var(--pin)}
+.ligne h2 em{font-style:italic}
+.ligne .intro{margin:26px 0 0;color:var(--gris);max-width:460px}
+.parcours{list-style:none;margin:46px 0 0;padding:0;border-top:1px solid var(--filet)}
+.parcours li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:20px 0;border-bottom:1px solid var(--filet)}
+.parcours b{font:400 25px/1.25 'Cormorant Garamond',serif;color:var(--encre)}
+.parcours small{display:block;font-size:15px;color:var(--gris);margin-top:2px}
+.parcours i{font-style:normal;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--or);white-space:nowrap}
+.duree{margin-top:40px;display:flex;align-items:baseline;gap:18px;color:var(--pin)}
+.duree b{font:300 clamp(64px,7vw,104px)/.9 'Cormorant Garamond',serif}
+.duree span{font-size:15px;color:var(--gris);max-width:200px;line-height:1.5}
+
+/* Bandeau photo */
+.bandeau{position:relative;height:clamp(380px,62vh,640px);color:var(--creme);display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden}
+.bandeau img{position:absolute;inset:0}
+.bandeau::after{content:"";position:absolute;inset:0;background:rgba(48,34,24,.42)}
+.bandeau p{position:relative;z-index:1;margin:0;padding:0 24px;font:300 clamp(36px,5vw,72px)/1.1 'Cormorant Garamond',serif;max-width:18ch}
+.bandeau p em{font-style:italic}
+
+/* Services */
+.services{padding:clamp(110px,13vw,180px) 0}
+.services .tete{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:end;margin-bottom:64px}
+.services h2,.tarifs h2,.faq h2,.contact h2{margin:18px 0 0;font-size:clamp(40px,4.8vw,72px);line-height:1.02;color:var(--pin)}
+.services h2 em,.tarifs h2 em,.faq h2 em,.contact h2 em{font-style:italic}
+.services .sur,.tarifs .sur,.faq .sur,.contact .sur{color:var(--or)}
+.services .tete>div{text-align:left;justify-self:start}
+.services .tete>p{margin:0;color:var(--gris);max-width:440px;justify-self:end}
+.liste{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(40px,6vw,100px);border-top:1px solid var(--filet)}
+.liste div{padding:30px 0;border-bottom:1px solid var(--filet)}
+.liste h3{margin:0;font:400 28px/1.2 'Cormorant Garamond',serif;color:var(--encre)}
+.liste p{margin:8px 0 0;color:var(--gris);font-size:16px}
+.avec{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,100px);align-items:center;margin-top:clamp(90px,10vw,140px)}
+.avec figure{margin:0;aspect-ratio:3/4}
+.avec blockquote{margin:0;font:300 clamp(30px,3.4vw,48px)/1.25 'Cormorant Garamond',serif;color:var(--pin)}
+.avec blockquote em{color:var(--or)}
+.avec cite{display:block;margin-top:26px;font-style:normal;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gris)}
+
+/* Tarifs */
+.tarifs{background:var(--nuit);color:var(--creme);padding:clamp(110px,13vw,180px) 0}
+.tarifs h2{color:var(--creme)}
+.tarifs .tete{text-align:center;max-width:720px;margin:0 auto 70px}
+.grille{margin-top:70px;max-width:860px;margin-left:auto;margin-right:auto}
+.grille table{width:100%;border-collapse:collapse;color:var(--creme);font-size:16px}
+.grille caption{caption-side:top;text-align:left;margin-bottom:18px;font:400 28px/1.2 'Cormorant Garamond',serif;color:var(--creme)}
+.grille th{text-align:left;font-weight:400;font-size:12px;letter-spacing:.2em;text-transform:uppercase;color:var(--or);padding:0 12px 14px 0;vertical-align:bottom}
+.grille th small{display:block;letter-spacing:.05em;text-transform:none;color:#C9C2B5;font-size:12px;margin-top:4px}
+.grille td{padding:14px 12px 14px 0;border-top:1px solid rgba(250,247,241,.18)}
+.grille td+td{font:400 22px/1 'Cormorant Garamond',serif}
+.grille>p{margin:18px 0 0;font-size:14px;color:#C9C2B5}
+.tarifs .note small{color:#C9C2B5}
+.tarifs .tete p{margin:24px auto 0;color:#C9C2B5;max-width:520px}
+.formules{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border:1px solid rgba(250,247,241,.18)}
+.formule{padding:clamp(34px,5vw,64px);display:flex;flex-direction:column;gap:22px}
+.formule+.formule{border-left:1px solid rgba(250,247,241,.18)}
+.formule h3{margin:0;font-size:12px;font-weight:400;letter-spacing:.32em;text-transform:uppercase;color:var(--or)}
+.formule .taux{font:300 clamp(80px,9vw,130px)/.9 'Cormorant Garamond',serif}
+.formule .taux small{font-size:.28em;letter-spacing:.02em;margin-left:10px;color:#C9C2B5;font-family:'Jost',sans-serif}
+.formule ul{margin:0;padding:0;list-style:none;border-top:1px solid rgba(250,247,241,.18)}
+.formule li{padding:13px 0;border-bottom:1px solid rgba(250,247,241,.12);font-size:16px;color:#E6DED1}
+.formule .btn{margin-top:auto;align-self:flex-start;color:var(--creme)}
+.formule .btn:hover{background:var(--creme);color:var(--nuit)}
+.note{margin:34px 0 0;text-align:center;font-size:15px;color:#C9C2B5}
+.note b{font-weight:400;color:var(--creme)}
+
+/* FAQ */
+.faq{padding:clamp(110px,13vw,180px) 0}
+.faq .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(40px,6vw,100px)}
+.faq .villes{margin:28px 0 0;color:var(--gris)}
+details{border-bottom:1px solid var(--filet)}
+details:first-of-type{border-top:1px solid var(--filet)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:24px;padding:26px 0;font:400 26px/1.25 'Cormorant Garamond',serif}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"";flex:none;width:14px;height:14px;margin-top:10px;background:linear-gradient(var(--or),var(--or)) center/14px 1px no-repeat,linear-gradient(var(--or),var(--or)) center/1px 14px no-repeat;transition:transform .4s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{margin:0 0 28px;color:var(--gris);max-width:600px}
+
+/* Contact */
+.contact{background:var(--sable)}
+.contact .texte{max-width:880px;margin:0 auto;text-align:center}
+.contact .intro{margin-left:auto!important;margin-right:auto!important}
+.contact form{text-align:left}
+.contact figure{margin:0;position:relative;min-height:560px}
+.contact .texte{padding:clamp(60px,8vw,120px) clamp(24px,6vw,100px)}
+.contact .intro{margin:22px 0 0;color:var(--gris);max-width:440px}
+form{margin-top:44px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px 24px}
+form label{display:flex;flex-direction:column;gap:4px;font-size:11px;letter-spacing:.28em;text-transform:uppercase;color:var(--gris)}
+form .plein{grid-column:1/-1}
+form input,form select{min-height:48px;border:0;border-bottom:1px solid #BFB3A1;background:transparent;font-size:17px;letter-spacing:0;text-transform:none;color:var(--encre);padding:0;border-radius:0}
+form .btn{grid-column:1/-1;margin-top:8px}
+.msg{grid-column:1/-1;margin:0;font-size:15px;min-height:1.7em}
+.piege{position:absolute;left:-9999px}
+
+footer{background:var(--nuit);color:#B9C3BF}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:44px;padding-bottom:44px;font-size:13px}
+footer b{font:300 26px/1 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--creme)}
+
+/* Scène d'accueil */
+.scene{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center;padding-top:10px;padding-bottom:60px}
+.accroche{display:flex;flex-direction:column;gap:24px}
+.accroche h1{margin:0;font-size:clamp(44px,5.6vw,86px);line-height:1;letter-spacing:-.01em}
+.accroche h1 em{font-style:italic;color:#F2C99A}
+.accroche .chapo{margin:0;max-width:520px;font-size:clamp(16px,1.4vw,19px);color:#F1E9DC}
+.preuves{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:15px}
+.preuves li{display:flex;align-items:center;gap:10px}
+.preuves li::before{content:"";width:16px;height:9px;border-left:1.5px solid #F2C99A;border-bottom:1.5px solid #F2C99A;transform:rotate(-45deg) translateY(-3px)}
+.estim{background:var(--creme);color:var(--encre);padding:clamp(24px,3vw,36px);box-shadow:0 40px 80px -40px rgba(0,0,0,.6);display:flex;flex-direction:column;gap:18px}
+.estim-tete{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.estim-titre{margin:0;font-size:30px;line-height:1.1;color:var(--pin)}
+.estim-etape{margin:0;font-size:13px;color:var(--gris);white-space:nowrap}
+.barre{height:2px;background:var(--filet)}
+.barre span{display:block;height:100%;width:33.3%;background:var(--or);transition:width .5s}
+fieldset{border:0;margin:0;padding:0;display:flex;flex-direction:column;gap:18px}
+legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-transform:uppercase;color:var(--gris)}
+.estim label{display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--gris)}
+.estim select,.estim input{min-height:48px;border:0;border-bottom:1px solid #BFB3A1;background:transparent;font-size:17px;color:var(--encre);padding:0;border-radius:0}
+.choix{display:flex;flex-wrap:wrap;gap:8px}
+.puce{min-height:44px;padding:0 16px;border:1px solid #CDBFA9;background:transparent;color:var(--encre);cursor:pointer;font-size:15px;transition:all .25s}
+.puce.on,.puce[aria-pressed=true]{background:var(--pin);border-color:var(--pin);color:var(--creme)}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+.estim-pied{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.estim-pied .btn{margin-left:auto}
+.lien{background:none;border:0;color:var(--gris);text-decoration:underline;text-underline-offset:5px;cursor:pointer;min-height:44px}
+.estim-note{margin:0;font-size:13px;color:var(--gris)}
+.estim .msg{margin:0;font-size:15px;min-height:0}
+.estim .msg:empty{display:none}
+
+/* Parcours */
+.parcours-s{padding:clamp(100px,12vw,170px) 0 clamp(70px,8vw,110px)}
+.tete-c{text-align:center;max-width:820px;margin:0 auto}
+.tete-c .sur{color:var(--or)}
+.tete-c h2,.espace h2{margin:18px 0 0;font-size:clamp(38px,4.6vw,68px);line-height:1.04;color:var(--pin)}
+.tete-c h2 em,.espace h2 em{font-style:italic}
+.frise{list-style:none;margin:clamp(56px,7vw,90px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));position:relative}
+.frise::before{content:"";position:absolute;top:31px;left:12.5%;right:12.5%;height:1px;background:var(--filet)}
+.frise li{position:relative;text-align:center;padding:0 18px;display:flex;flex-direction:column;align-items:center;gap:10px}
+.ico{width:62px;height:62px;border-radius:50%;background:var(--creme);border:1px solid var(--or);display:grid;place-items:center;margin-bottom:10px}
+.ico svg{width:26px;height:26px;fill:none;stroke:var(--pin);stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.frise b{font:400 26px/1.2 'Cormorant Garamond',serif;color:var(--encre)}
+.frise p{margin:0;font-size:15px;color:var(--gris);max-width:230px}
+.frise i{font-style:normal;font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--or);margin-top:4px}
+
+/* Espace propriétaire */
+.espace{background:var(--sable);padding:clamp(100px,12vw,160px) 0;overflow:hidden}
+.espace-g{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(40px,6vw,100px);align-items:center}
+.espace .sur{color:var(--or)}
+.espace .intro{margin:24px 0 0;color:var(--gris);max-width:460px}
+.atouts{list-style:none;margin:40px 0 0;padding:0;border-top:1px solid var(--filet)}
+.atouts li{padding:20px 0;border-bottom:1px solid var(--filet);display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:20px}
+.atouts b{font:400 24px/1.25 'Cormorant Garamond',serif}
+.atouts span{color:var(--gris);font-size:15px}
+.tel{justify-self:center;width:min(330px,100%);aspect-ratio:9/18.5;border-radius:44px;background:#1B1917;padding:12px;box-shadow:0 50px 90px -40px rgba(19,44,40,.55)}
+.tel-ecran{height:100%;border-radius:34px;background:var(--creme);overflow:hidden;display:flex;flex-direction:column}
+.tel-haut{display:flex;justify-content:space-between;align-items:baseline;padding:26px 22px 14px}
+.tel-haut b{font:400 22px/1 'Cormorant Garamond',serif;letter-spacing:.14em;text-transform:uppercase;color:var(--pin)}
+.tel-haut span{font-size:12px;color:var(--gris)}
+.tel-photo{position:relative;margin:0 14px;height:30%;border-radius:18px;overflow:hidden}
+.tel-photo span{position:absolute;left:12px;bottom:10px;font-size:12px;color:#fff;background:rgba(19,44,40,.6);padding:4px 10px;border-radius:999px}
+.tel-onglets{display:flex;gap:6px;padding:16px 14px 8px}
+.tel-onglets span{flex:1;text-align:center;font-size:12px;padding:8px 0;border-radius:999px;color:var(--gris);background:#EFE7DA}
+.tel-onglets span.on{background:var(--pin);color:var(--creme)}
+.tel-ligne{display:flex;gap:12px;align-items:flex-start;margin:6px 14px 0;padding:12px;border-radius:14px;background:#fff}
+.tel-ligne i{flex:none;width:9px;height:9px;border-radius:50%;margin-top:6px}
+.tel-ligne b{display:block;font-weight:500;font-size:13px;line-height:1.3}
+.tel-ligne small{font-size:12px;color:var(--gris)}
+.tel-note{margin:auto 0 16px;text-align:center;font-size:11px;color:#A0968A}
+
+/* Avant la première location */
+.avant{background:var(--pin);color:var(--creme);padding:clamp(90px,11vw,150px) 0}
+.avant-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,100px);align-items:center}
+.avant .sur{color:#F2C99A}
+.avant h2{margin:18px 0 0;font-size:clamp(38px,4.4vw,64px);line-height:1.04}
+.avant h2 em{font-style:italic;color:#F2C99A}
+.avant .intro{margin:24px 0 0;color:#E4DCCF;max-width:500px}
+.avant-l{list-style:none;margin:0;padding:0;border-top:1px solid rgba(250,247,241,.22)}
+.avant-l li{padding:22px 0;border-bottom:1px solid rgba(250,247,241,.22);display:flex;flex-direction:column;gap:4px}
+.avant-l b{font:400 26px/1.2 'Cormorant Garamond',serif}
+.avant-l span{font-size:15px;color:#E4DCCF}
+/* Sécurité */
+.secu{padding:clamp(100px,12vw,160px) 0}
+.secu-l{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(24px,3vw,48px);margin-top:clamp(50px,6vw,80px)}
+.secu-l>div{display:flex;flex-direction:column;align-items:flex-start;gap:8px}
+.secu-l h3{margin:6px 0 0;font:400 25px/1.2 'Cormorant Garamond',serif;color:var(--encre)}
+.secu-l p{margin:0;font-size:15px;color:var(--gris)}
+@media (max-width:900px){.avant-g{grid-template-columns:minmax(0,1fr)}.secu-l{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.secu-l{grid-template-columns:minmax(0,1fr)}}
+
+/* Accueil clair */
+.accueil{background:var(--sable);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.accueil .haut .btn{min-height:46px;padding:0 24px}
+.marque{flex-direction:row;align-items:center;gap:14px;color:var(--pin)}
+.marque .logo{width:48px;height:48px;flex:none}
+.marque-t{display:flex;flex-direction:column;gap:6px}
+.marque-t b{font:500 30px/1 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase}
+.marque-t span{font-size:9px;letter-spacing:.4em;text-transform:uppercase;color:var(--gris)}
+.accueil .haut nav a{color:var(--encre)}
+.accueil-g{flex:1;padding-top:20px;padding-bottom:70px}
+.accroche-a{display:flex;flex-direction:column}
+.nouveau{display:inline-flex;align-items:center;gap:12px;margin:0;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:var(--pin);font-weight:500}
+.nouveau span{background:var(--or);color:#fff;padding:6px 14px;border-radius:999px;letter-spacing:.18em;font-weight:600;font-size:12px}
+.accroche-a h1{margin:26px 0 0;font-family:'Cormorant Garamond',Georgia,serif;color:var(--pin);line-height:1}
+.h1-marque{display:block;font-weight:600;font-size:clamp(44px,5.4vw,80px);letter-spacing:-.005em}
+.accroche-a h1 strong{display:block;margin-top:10px;font-family:'Jost',sans-serif;font-weight:600;font-size:clamp(22px,2.4vw,34px);letter-spacing:.14em;text-transform:uppercase;color:var(--or)}
+.slogan{margin:30px 0 0;font-size:clamp(28px,3vw,42px);line-height:1.1;color:var(--encre)}
+.slogan em{font-style:italic}
+.accroche-a .intro{margin:16px 0 0;color:var(--gris);max-width:460px}
+.accroche-a .atouts{margin-top:28px}
+.actions-a{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:36px}
+.lien-a{color:var(--pin);text-underline-offset:6px;font-size:15px}
+.tel-haut b{display:flex;align-items:center;gap:8px}
+.tel-haut .logo{width:22px;height:22px}
+/* Estimation */
+.estim-s{background:var(--nuit);color:var(--creme);padding:clamp(80px,10vw,130px) 0}
+.estim-s .scene{padding:0}
+.accroche h2{margin:0;font-size:clamp(40px,5vw,76px);line-height:1;letter-spacing:-.01em}
+.accroche h2 em{font-style:italic;color:#F2C99A}
+@media (max-width:900px){.accueil .haut .droite .btn{display:none}.accueil-g{padding-top:10px}.tel{width:min(300px,100%)}}
+
+@media (max-width:900px){
+  .scene,.espace-g{grid-template-columns:minmax(0,1fr)}
+  .frise{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:50px}
+  .frise::before{display:none}
+}
+@media (max-width:560px){
+  .frise{grid-template-columns:minmax(0,1fr)}
+  .duo{grid-template-columns:minmax(0,1fr)}
+  .atouts li{grid-template-columns:minmax(0,1fr);gap:4px}
+}
+
+@media (max-width:900px){
+  .haut{grid-template-columns:1fr auto}
+  .haut nav.gauche{display:none}
+  .marque{align-items:flex-start}
+  .ligne,.contact,.services .tete,.avec,.faq .wrap{grid-template-columns:minmax(0,1fr)}
+  .ligne figure,.contact figure{min-height:56vh}
+  .services .tete p{justify-self:start}
+  .liste{grid-template-columns:minmax(0,1fr)}
+  .formules{grid-template-columns:minmax(0,1fr)}
+  .formule+.formule{border-left:0;border-top:1px solid rgba(250,247,241,.18)}
+  .avec figure{aspect-ratio:4/3}
+}
+@media (max-width:560px){
+  .haut .droite a{display:none}
+  form{grid-template-columns:minmax(0,1fr)}
+  .actions .btn{width:100%}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.couv>img,.defile div{animation:none}.fade{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<header class="accueil" id="haut">
+  <div class="wrap haut">
+    <nav class="gauche" aria-label="Menu">
+      <a href="#parcours">Comment ça marche</a>
+      <a href="#securite">Sécurité</a>
+      <a href="#tarifs">Tarifs</a>
+    </nav>
+    <a class="marque" href="#haut" aria-label="Palmea Conciergerie, accueil"><svg class="logo" viewBox="0 0 64 64" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke="#1E4D45" stroke-width="3"/><path d="M20 34 A12 12 0 0 1 44 34 Z" fill="#E09A4F"/><path d="M12 40 C17 37 22 37 27 40 C32 43 37 43 42 40 C47 37 50 37 54 39" stroke="#1E4D45" stroke-width="3"/><path d="M14 47 C19 44 24 44 29 47 C34 50 39 50 44 47 C47 45 49 45 51 46" stroke="#1E4D45" stroke-width="3"/></svg><span class="marque-t"><b>Palmea</b><span>Conciergerie · Côte d'Azur</span></span></a>
+    <div class="droite"><a class="btn btn-pin" href="#estimation">Estimer mes revenus</a></div>
+  </div>
+
+  <div class="wrap espace-g accueil-g">
+    <div class="accroche-a">
+      <p class="nouveau"><span>Nouveauté</span>Sur la Côte d'Azur</p>
+      <h1><span class="h1-marque">Palmea Conciergerie</span><strong>100 % en ligne</strong></h1>
+      <p class="slogan serif">Gardez la main, <em>sans lever le petit doigt.</em></p>
+      <p class="intro">Tout ce qui se passe chez vous, au même endroit, sur votre téléphone ou votre ordinateur.</p>
+      <ul class="atouts">
+        <li><b>Le calendrier</b><span>Vos réservations, et vos dates bloquées pour venir profiter de chez vous.</span></li>
+        <li><b>Les ménages en photos</b><span>Chaque passage programmé, puis le logement prêt pièce par pièce.</span></li>
+        <li><b>Vos revenus</b><span>Mois par mois, avec vos documents téléchargeables.</span></li>
+      </ul>
+      <div class="actions-a"><a class="btn btn-pin" href="#estimation">Estimer mes revenus</a><a class="lien-a" href="#parcours">Comment ça marche</a></div>
+    </div>
+    <div class="tel" role="img" aria-label="Aperçu de l'espace propriétaire Palmea sur téléphone">
+      <div class="tel-ecran">
+        <div class="tel-haut"><b><svg class="logo" viewBox="0 0 64 64" fill="none" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="29" stroke="#1E4D45" stroke-width="3"/><path d="M20 34 A12 12 0 0 1 44 34 Z" fill="#E09A4F"/><path d="M12 40 C17 37 22 37 27 40 C32 43 37 43 42 40 C47 37 50 37 54 39" stroke="#1E4D45" stroke-width="3"/><path d="M14 47 C19 44 24 44 29 47 C34 50 39 50 44 47 C47 45 49 45 51 46" stroke="#1E4D45" stroke-width="3"/></svg>Palmea</b><span>Votre logement</span></div>
+        <div class="tel-photo"><img src="salon.jpg" alt="" loading="lazy"><span>T2 · Cannes</span></div>
+        <div class="tel-onglets"><span class="on">Séjours</span><span>Ménages</span><span>Revenus</span></div>
+        <div class="tel-ligne"><i style="background:#2F8A5B"></i><div><b>Ménage terminé</b><small>4 photos disponibles</small></div></div>
+        <div class="tel-ligne"><i style="background:#C9925A"></i><div><b>Arrivée de 3 voyageurs</b><small>Code envoyé automatiquement</small></div></div>
+        <div class="tel-ligne"><i style="background:#1E4D45"></i><div><b>Ménage programmé</b><small>Après le prochain départ</small></div></div>
+        <p class="tel-note">Aperçu de l'espace propriétaire</p>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="estim-s" id="estimation" aria-label="Estimation de vos revenus">
+  <div class="wrap scene fade">
+    <div class="accroche">
+      <p class="sur">Conciergerie Airbnb · Cannes · Mandelieu</p>
+      <h2 class="serif">Confiez votre logement <em>en ligne.</em><br>En dix minutes.</h2>
+      <p class="chapo">La première conciergerie de la Côte d'Azur où tout se fait depuis votre téléphone : estimation, contrat, suivi des séjours. Sans rendez-vous, sans papier, sans engagement.</p>
+      <ul class="preuves">
+        <li>Estimation gratuite en 1 minute</li>
+        <li>Contrat signé en ligne</li>
+        <li>Commission versée par Airbnb</li>
+      </ul>
+    </div>
+
+    <form class="estim" id="estimer" novalidate aria-label="Estimez vos revenus">
+      <div class="estim-tete">
+        <p class="estim-titre serif">Estimez vos revenus</p>
+        <p class="estim-etape" id="eEtape">Étape 1 sur 3</p>
+      </div>
+      <div class="barre"><span id="eBarre"></span></div>
+
+      <fieldset class="pas" data-pas="1">
+        <legend>Votre logement</legend>
+        <label>Ville<select id="eVille"><option value="Cannes">Cannes</option><option value="Mandelieu">Mandelieu</option></select></label>
+        <div class="choix" role="radiogroup" aria-label="Type de logement">
+          <button type="button" class="puce" data-v="Studio">Studio</button>
+          <button type="button" class="puce on" data-v="T2">T2</button>
+          <button type="button" class="puce" data-v="T3">T3</button>
+          <button type="button" class="puce" data-v="T4 ou plus">T4 +</button>
+          <button type="button" class="puce" data-v="Maison">Maison</button>
+        </div>
+      </fieldset>
+
+      <fieldset class="pas" data-pas="2" hidden>
+        <legend>Ses atouts</legend>
+        <div class="choix multi" aria-label="Équipements">
+          <button type="button" class="puce" aria-pressed="false">Vue mer</button>
+          <button type="button" class="puce" aria-pressed="false">Terrasse</button>
+          <button type="button" class="puce" aria-pressed="false">Climatisation</button>
+          <button type="button" class="puce" aria-pressed="false">Parking</button>
+          <button type="button" class="puce" aria-pressed="false">Piscine</button>
+          <button type="button" class="puce" aria-pressed="false">Proche plage</button>
+        </div>
+        <label>Votre projet<select id="eProjet"><option>Résidence secondaire à rentabiliser</option><option>Investissement locatif</option><option>Louer pendant mes absences</option><option>Je me renseigne</option></select></label>
+      </fieldset>
+
+      <fieldset class="pas" data-pas="3" hidden>
+        <legend>Où recevoir votre estimation</legend>
+        <div class="duo">
+          <label>Prénom<input id="eNom" type="text" autocomplete="given-name"></label>
+          <label>Téléphone<input id="eTel" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>E-mail<input id="eMail" type="email" autocomplete="email"></label>
+        <input class="piege" type="text" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      </fieldset>
+
+      <p class="msg" id="eMsg" role="status"></p>
+      <div class="estim-pied">
+        <button type="button" class="lien" id="eRetour" hidden>Retour</button>
+        <button type="button" class="btn btn-pin" id="eSuite">Continuer</button>
+      </div>
+      <p class="estim-note">Gratuit, sans engagement. Réponse sous 24 h. Vos informations servent uniquement à vous répondre : <a href="confidentialite.html">confidentialité</a>.</p>
+    </form>
+  </div>
+</section>
+
+<main>
+<section class="manif">
+  <div class="wrap fade">
+    <p class="sur">La maison Palmea</p>
+    <p class="grand">Nous avons supprimé les rendez-vous, les dossiers et les factures. Il reste <em>l'essentiel</em> : un logement impeccable, des voyageurs choyés, des revenus qui arrivent seuls.</p>
+    <div class="filet"></div>
+  </div>
+</section>
+
+<section class="parcours-s" id="parcours" aria-labelledby="t-parcours">
+  <div class="wrap">
+    <div class="tete-c fade">
+      <p class="sur">100 % en ligne</p>
+      <h2 class="serif" id="t-parcours">Du canapé à la première réservation, <em>sans vous déplacer.</em></h2>
+    </div>
+    <ol class="frise fade">
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10l8-6 8 6v10h-5v-6H9v6z"/></svg></span><b>Vous estimez</b><p>Vos revenus, en une minute, depuis ce site.</p><i>1 min</i></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17c3 0 4-6 6-6s2 4 4 4 3-3 6-3"/><path d="M4 21h16"/></svg></span><b>Vous signez</b><p>Votre contrat par signature électronique.</p><i>2 min</i></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M17 8v6M14 11h6"/></svg></span><b>Vous nous ajoutez</b><p>Comme co-hôte sur Airbnb, en quelques clics. On vous guide.</p><i>5 min</i></li>
+      <li><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v2M12 19v2M3 12h2M19 12h2M5.6 5.6l1.4 1.4M17 17l1.4 1.4M5.6 18.4 7 17M17 7l1.4-1.4"/><circle cx="12" cy="12" r="4"/></svg></span><b>Vous profitez</b><p>Nous gérons tout. Vous suivez chaque séjour en ligne.</p><i>Ensuite</i></li>
+    </ol>
+  </div>
+</section>
+
+<section class="avant" id="avant" aria-labelledby="t-avant">
+  <div class="wrap avant-g">
+    <div class="fade">
+      <p class="sur">Avant la première location</p>
+      <h2 class="serif" id="t-avant">Un grand ménage <em>et un rafraîchissement,</em> obligatoires.</h2>
+      <p class="intro">Avant d'accueillir le premier voyageur, votre logement est remis à neuf par nos professionnels du ménage, en collaboration avec l'équipe CleanConnect. C'est ce qui permet de viser les meilleures notes dès le premier séjour.</p>
+    </div>
+    <ul class="avant-l fade">
+      <li><b>Grand ménage en profondeur</b><span>Chaque pièce, du sol au plafond : vitres, cuisine, électroménager, salle de bain, placards.</span></li>
+      <li><b>Rafraîchissement</b><span>Les détails qui comptent pour un voyageur : linge, petits équipements, mise en scène du logement.</span></li>
+      <li><b>Photos avant et après</b><span>Le résultat, pièce par pièce, dans votre espace propriétaire.</span></li>
+      <li><b>Un forfait connu d'avance</b><span>De 140 € pour un studio à 420 € pour une maison, payé une seule fois.</span></li>
+    </ul>
+  </div>
+</section>
+
+<section class="secu" id="securite" aria-labelledby="t-secu">
+  <div class="wrap">
+    <div class="tete-c fade">
+      <p class="sur">Sécurité</p>
+      <h2 class="serif" id="t-secu">En ligne, <em>et en toute sécurité.</em></h2>
+    </div>
+    <div class="secu-l fade">
+      <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="6" width="18" height="13" rx="2"/><path d="M3 10h18M7 15h4"/></svg></span><h3>Vos loyers restent chez vous</h3><p>Airbnb vous verse directement vos revenus. Votre argent ne transite jamais par nous.</p></div>
+      <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M3 20c0-3.5 2.7-6 6-6s6 2.5 6 6"/><path d="M16 11l2 2 4-4"/></svg></span><h3>Un accès que vous contrôlez</h3><p>Nous sommes co-hôte, jamais propriétaire du compte. Vous retirez notre accès en un clic.</p></div>
+      <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 17c2 0 2-3 4-3s1 2 3 2"/></svg></span><h3>Un contrat qui a de la valeur</h3><p>La signature électronique a la même valeur légale qu'un contrat signé sur papier.</p></div>
+      <div><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v3"/></svg></span><h3>Vos données protégées</h3><p>Connexion sécurisée, données traitées selon le RGPD et jamais revendues.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="services" id="services" aria-labelledby="t-services">
+  <div class="wrap">
+    <div class="tete fade">
+      <div><p class="sur">Services</p><h2 class="serif" id="t-services">Le standard <em>d'un hôtel</em>, chez vous.</h2></div>
+      <p>Tout ce qu'attend un voyageur exigeant, pris en charge par une équipe locale, et suivi par vous en ligne.</p>
+    </div>
+    <div class="liste fade">
+      <div><h3>Annonce & mise en valeur</h3><p>Rédaction, photographies, optimisation sur Airbnb et Booking.</p></div>
+      <div><h3>Prix ajustés à la saison</h3><p>Festival, MIPIM, été : vos tarifs suivent la demande.</p></div>
+      <div><h3>Accueil des voyageurs</h3><p>Arrivées autonomes, guide du logement, réponses à toute heure.</p></div>
+      <div><h3>Ménage & linge hôtelier</h3><p>Après chaque départ, par les professionnels de l'équipe CleanConnect.</p></div>
+      <div><h3>Contrôle en photos</h3><p>Le logement prêt, pièce par pièce, dans votre espace.</p></div>
+      <div><h3>Revenus versés par Airbnb</h3><p>Notre part est prélevée par la plateforme. Aucune facture.</p></div>
+    </div>
+    <div class="avec">
+      <figure class="fade"><img src="balcon.jpg" alt="Une voyageuse sur un balcon face à la mer, à Cannes" loading="lazy" style="object-position:50% 30%"></figure>
+      <div class="fade">
+        <blockquote>Une conciergerie de quartier, pensée pour les studios et les appartements, avec <em>les exigences d'une grande maison</em>.</blockquote>
+        <cite>La maison Palmea</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="bandeau" role="img" aria-label="Jarres en terre cuite dans des niches blanchies à la chaux">
+  <img src="jarres.jpg" alt="" loading="lazy">
+  <p>Vous louez. <em>Nous veillons.</em></p>
+</div>
+
+<section class="tarifs" id="tarifs" aria-labelledby="t-tarifs">
+  <div class="wrap">
+    <div class="tete fade">
+      <p class="sur">Tarifs</p>
+      <h2 class="serif" id="t-tarifs">Une commission, <em>rien d'autre.</em></h2>
+      <p>Pas d'abonnement, pas de frais cachés. Seul le grand ménage de départ est facturé, une seule fois. Ensuite, le ménage entre deux séjours est payé par les voyageurs.</p>
+    </div>
+    <div class="formules fade">
+      <div class="formule">
+        <h3>Essentielle</h3>
+        <div class="taux">20 %<small>des revenus locatifs</small></div>
+        <ul>
+          <li>Annonce créée ou améliorée</li>
+          <li>Voyageurs et calendrier gérés</li>
+          <li>Arrivées autonomes</li>
+          <li>Ménage et linge, contrôlés en photos</li>
+        </ul>
+        <a class="btn" href="#estimer">Choisir l'Essentielle</a>
+      </div>
+      <div class="formule">
+        <h3>Sérénité</h3>
+        <div class="taux">24 %<small>des revenus locatifs</small></div>
+        <ul>
+          <li>Tout ce que comprend l'Essentielle</li>
+          <li>Photographies professionnelles</li>
+          <li>Prix ajustés à chaque saison</li>
+          <li>État des lieux en photos et rapport mensuel</li>
+        </ul>
+        <a class="btn" href="#estimer">Choisir Sérénité</a>
+      </div>
+    </div>
+    <p class="note">Exemple : une semaine à <b>600 €</b> pendant le Festival, vous gardez <b>480 €</b> avec l'Essentielle. Vous ne payez rien les mois sans réservation. <small>Hors frais de service Airbnb.</small></p>
+    <div class="grille fade">
+      <table>
+        <caption>Ménage, réalisé avec l'équipe CleanConnect</caption>
+        <thead><tr><th>Logement</th><th>Grand ménage de départ<small>payé une fois par vous</small></th><th>Entre deux séjours<small>payé par les voyageurs</small></th></tr></thead>
+        <tbody>
+          <tr><td>Studio</td><td>140 €</td><td>60 €</td></tr>
+          <tr><td>T2</td><td>175 €</td><td>85 €</td></tr>
+          <tr><td>T3</td><td>245 €</td><td>105 €</td></tr>
+          <tr><td>T4 et plus</td><td>315 €</td><td>130 €</td></tr>
+          <tr><td>Maison</td><td>420 €</td><td>180 €</td></tr>
+        </tbody>
+      </table>
+      <p>Grand ménage : nettoyage en profondeur, rafraîchissement et photos avant/après. Linge ou équipements à remplacer : sur devis, avant la signature.</p>
+    </div>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="t-faq">
+  <div class="wrap">
+    <div class="fade">
+      <p class="sur">Questions</p>
+      <h2 class="serif" id="t-faq">À savoir <em>avant de commencer.</em></h2>
+      <p class="villes">Nous intervenons à Cannes et à Mandelieu.</p>
+    </div>
+    <div class="fade">
+      <details open><summary>Faut-il vraiment ne jamais se déplacer ?</summary><p>Oui. Inscription, contrat, ajout sur Airbnb et suivi se font en ligne. La seule chose physique est la boîte à clés à code, que nous pouvons installer pour vous.</p></details>
+      <details><summary>Le grand ménage de départ est-il obligatoire ?</summary><p>Oui. Avant la première location, nos professionnels du ménage, en collaboration avec l'équipe CleanConnect, font un grand ménage et un rafraîchissement complet. C'est un forfait payé une seule fois : 140 € pour un studio, 175 € pour un T2, 245 € pour un T3, 315 € pour un T4 et plus, 420 € pour une maison.</p></details>
+      <details><summary>Mes informations sont-elles en sécurité ?</summary><p>Oui. Vos loyers ne transitent jamais par nous : Airbnb vous les verse directement. Votre accès co-hôte se retire en un clic, et vos données ne sont jamais revendues.</p></details>
+      <details><summary>Suis-je engagé sur une durée ?</summary><p>Non. Vous arrêtez quand vous voulez, avec un préavis de 30 jours.</p></details>
+      <details><summary>Comment est payée votre commission ?</summary><p>Sur Airbnb, la plateforme nous verse directement notre part de chaque réservation. Pour Booking, vous recevez une facture en fin de mois.</p></details>
+      <details><summary>Qui paie le ménage et le linge ?</summary><p>Les voyageurs, grâce aux frais de ménage affichés sur votre annonce : de 60 € pour un studio à 180 € pour une maison. Vous n'avancez rien.</p></details>
+      <details><summary>Mon logement est petit, cela vous intéresse-t-il ?</summary><p>Oui. Studios, T2 et T3 reçoivent exactement le même soin qu'une villa.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact" aria-labelledby="t-contact">
+  <div class="texte">
+    <p class="sur">Commencer</p>
+    <h2 class="serif" id="t-contact">Votre logement mérite <em>mieux qu'un dossier papier.</em></h2>
+    <p class="intro">Une minute pour l'estimation, dix pour tout le reste. Nous vous répondons sous 24 h.</p>
+    <p style="margin-top:40px"><a class="btn btn-pin" href="#estimer">Estimer mes revenus</a></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <b>Palmea</b>
+    <span>Conciergerie 100 % en ligne · Cannes · Mandelieu</span>
+    <span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span>
+  </div>
+</footer>
+
+<script>
+{
+  const $ = id => document.getElementById(id);
+  const vus = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('vu'); vus.unobserve(e.target); } }), { threshold: .15 });
+  document.querySelectorAll('.fade').forEach(el => vus.observe(el));
+
+  let pas = 1;
+  const etapes = [...document.querySelectorAll('.pas')];
+  const montre = () => {
+    etapes.forEach(f => f.hidden = +f.dataset.pas !== pas);
+    $('eEtape').textContent = 'Étape ' + pas + ' sur 3';
+    $('eBarre').style.width = (pas / 3 * 100) + '%';
+    $('eRetour').hidden = pas === 1;
+    $('eSuite').textContent = pas === 3 ? 'Recevoir mon estimation' : 'Continuer';
+    $('eMsg').textContent = '';
+  };
+  document.querySelectorAll('[data-pas="1"] .puce').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('[data-pas="1"] .puce').forEach(x => x.classList.toggle('on', x === b));
+  }));
+  document.querySelectorAll('.multi .puce').forEach(b => b.addEventListener('click', () => b.setAttribute('aria-pressed', b.getAttribute('aria-pressed') !== 'true')));
+  $('eRetour').addEventListener('click', () => { pas--; montre(); });
+  $('eSuite').addEventListener('click', () => {
+    if (pas < 3) { pas++; montre(); return; }
+    const nom = $('eNom').value.trim(), mail = $('eMail').value.trim(), msg = $('eMsg');
+    if (!nom || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)) { msg.style.color = '#9C4A2A'; msg.textContent = 'Merci d\u2019indiquer votre prénom et une adresse e-mail valide.'; return; }
+    const bouton = $('eSuite');
+    bouton.disabled = true; bouton.textContent = 'Envoi…';
+    msg.style.color = '#1E4D45'; msg.textContent = '';
+    const donnees = {
+      prenom: nom, email: mail, telephone: $('eTel').value.trim(),
+      ville: $('eVille').value,
+      type: document.querySelector('[data-pas="1"] .puce.on')?.dataset.v || 'T2',
+      atouts: [...document.querySelectorAll('.multi .puce[aria-pressed="true"]')].map(b => b.textContent.trim()),
+      projet: $('eProjet').value,
+      site_web: document.querySelector('.piege').value
+    };
+    const fmt = n => (Math.round(n / 100) * 100).toLocaleString('fr-FR') + ' €';
+    fetch('https://zzkitwxvzjsgwgguynlr.supabase.co/functions/v1/palmea-lead', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(donnees)
+    }).then(r => r.json().then(j => ({ ok: r.ok, j }))).then(({ ok, j }) => {
+      if (!ok || !j.ok) throw new Error(j.erreur || 'Erreur');
+      document.querySelectorAll('.pas').forEach(f => f.hidden = true);
+      $('eRetour').hidden = true; bouton.hidden = true;
+      $('eEtape').textContent = 'Merci ' + nom;
+      msg.innerHTML = j.estimation
+        ? 'Vos revenus locatifs estimés : <strong>' + fmt(j.estimation.bas) + ' à ' + fmt(j.estimation.haut) + ' par an</strong>.<br>Le détail vous est envoyé par e-mail. Nous vous recontactons sous 24 h.'
+        : 'Merci, votre demande est bien reçue. Nous vous recontactons sous 24 h.';
+    }).catch(() => {
+      bouton.disabled = false; bouton.textContent = 'Recevoir mon estimation';
+      msg.style.color = '#9C4A2A';
+      msg.textContent = 'L\u2019envoi n\u2019a pas abouti. Réessayez dans un instant ou écrivez-nous à contact@palmea-conciergerie.fr.';
+    });
+  });
+  montre();
+}
+</script>
+</body>
+</html>
