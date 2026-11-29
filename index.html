@@ -257,7 +257,7 @@ legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-tra
 @media (max-width:560px){.secu-l{grid-template-columns:minmax(0,1fr)}}
 
 /* Accueil clair */
-.accueil{background:var(--sable);min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}
+.accueil{position:relative;background:var(--sable) url(baie.svg) center bottom/cover no-repeat;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;overflow:hidden}.accueil::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,rgba(241,233,220,.93) 0%,rgba(241,233,220,.8) 42%,rgba(241,233,220,.45) 100%)}.accueil>*{position:relative;z-index:1}@media (max-width:900px){.accueil::before{background:rgba(241,233,220,.82)}}
 .accueil .haut .btn{min-height:46px;padding:0 24px}
 .marque{flex-direction:row;align-items:center;gap:14px;color:var(--pin)}
 .marque .logo{width:48px;height:48px;flex:none}

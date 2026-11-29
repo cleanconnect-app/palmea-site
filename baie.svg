@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMax slice">
+  <defs>
+    <linearGradient id="mer" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#9FC3BD"/>
+      <stop offset="1" stop-color="#5F948F"/>
+    </linearGradient>
+    <linearGradient id="ciel" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#F1E9DC" stop-opacity="0"/>
+      <stop offset="1" stop-color="#F6D9B4" stop-opacity=".55"/>
+    </linearGradient>
+    <linearGradient id="sable" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#E9DAC0"/>
+      <stop offset="1" stop-color="#DCC7A4"/>
+    </linearGradient>
+    <g id="palmier">
+      <path d="M0 0 C6 -90 4 -180 -6 -270" stroke="#1E4D45" stroke-width="9" fill="none" stroke-linecap="round"/>
+      <g fill="#1E4D45" transform="translate(-6 -270)">
+        <path d="M0 0 C-40 -30 -95 -25 -130 10 C-90 -5 -50 -2 0 0Z"/>
+        <path d="M0 0 C-30 -45 -80 -60 -115 -45 C-75 -40 -40 -25 0 0Z"/>
+        <path d="M0 0 C-5 -50 -30 -85 -60 -95 C-35 -70 -18 -40 0 0Z"/>
+        <path d="M0 0 C20 -50 55 -75 90 -75 C60 -55 30 -30 0 0Z"/>
+        <path d="M0 0 C40 -35 95 -35 130 -5 C90 -15 50 -10 0 0Z"/>
+        <path d="M0 0 C35 -5 85 15 110 55 C75 25 40 12 0 0Z"/>
+        <path d="M0 0 C-30 5 -75 30 -95 70 C-65 40 -35 20 0 0Z"/>
+      </g>
+    </g>
+  </defs>
+
+  <rect width="1440" height="560" fill="url(#ciel)"/>
+  <circle cx="1060" cy="470" r="95" fill="#E09A4F" opacity=".45"/>
+
+  <!-- Esterel au loin -->
+  <path d="M0 520 C120 470 200 495 290 462 C370 432 450 470 530 488 C600 503 660 500 720 520 Z" fill="#1E4D45" opacity=".18"/>
+
+  <!-- Mer -->
+  <rect y="518" width="1440" height="382" fill="url(#mer)"/>
+  <g stroke="#F6D9B4" stroke-linecap="round" opacity=".6"><path d="M1010 535 h100" stroke-width="5"/><path d="M1025 552 h70" stroke-width="4"/><path d="M1035 568 h50" stroke-width="3"/><path d="M1045 583 h30" stroke-width="3"/></g>
+
+  <!-- Îles de Lérins -->
+  <path d="M820 520 C860 506 930 504 1000 512 C1040 516 1070 519 1090 520 Z" fill="#1E4D45" opacity=".32"/>
+  <path d="M1150 520 C1190 510 1250 509 1300 515 L1320 520 Z" fill="#1E4D45" opacity=".28"/>
+  <g fill="#1E4D45" opacity=".32">
+    <circle cx="880" cy="508" r="5"/><circle cx="905" cy="505" r="6"/><circle cx="950" cy="506" r="5"/><circle cx="985" cy="510" r="4"/>
+    <circle cx="1200" cy="511" r="4"/><circle cx="1240" cy="510" r="5"/>
+  </g>
+
+  <!-- Vagues -->
+  <g stroke="#FAF7F1" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".7">
+    <path d="M560 590 q30 -10 60 0 t60 0"/>
+    <path d="M820 620 q30 -10 60 0 t60 0 t60 0"/>
+    <path d="M1180 600 q30 -10 60 0 t60 0"/>
+    <path d="M640 690 q35 -12 70 0 t70 0 t70 0"/>
+    <path d="M1020 720 q35 -12 70 0 t70 0 t70 0"/>
+    <path d="M500 770 q35 -12 70 0 t70 0"/>
+  </g>
+
+  <!-- Le Suquet et son clocher -->
+  <path d="M0 640 C60 600 120 560 190 548 C240 540 280 556 330 590 C390 630 450 700 520 760 C560 800 590 850 620 900 L0 900 Z" fill="#1E4D45" opacity=".55"/>
+  <rect x="168" y="470" width="30" height="82" fill="#1E4D45" opacity=".6"/>
+  <path d="M164 472 L183 440 L202 472 Z" fill="#1E4D45" opacity=".6"/>
+  <g fill="#FAF7F1" opacity=".5">
+    <rect x="60" y="640" width="14" height="18"/><rect x="100" y="620" width="14" height="18"/><rect x="230" y="600" width="14" height="18"/><rect x="280" y="630" width="14" height="18"/><rect x="150" y="660" width="14" height="18"/>
+  </g>
+
+  <!-- Plage -->
+  <path d="M380 900 C600 820 900 800 1440 812 L1440 900 Z" fill="url(#sable)"/>
+
+  <!-- Palmiers -->
+  <use href="#palmier" transform="translate(1250 880) scale(1.05)" opacity=".8"/>
+  <use href="#palmier" transform="translate(1340 900) scale(1.25) rotate(6)" opacity=".85"/>
+  <use href="#palmier" transform="translate(560 880) scale(.8) rotate(-4)" opacity=".7"/>
+</svg>
