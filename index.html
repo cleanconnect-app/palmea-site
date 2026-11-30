@@ -163,6 +163,9 @@ form .btn{grid-column:1/-1;margin-top:8px}
 .piege{position:absolute;left:-9999px}
 
 footer{background:var(--nuit);color:#B9C3BF}
+.moi{display:flex;gap:18px;align-items:flex-start;text-align:left;margin-left:auto;margin-right:auto;margin-top:36px;padding:22px;background:rgba(255,255,255,.55);border-radius:18px;max-width:620px}
+.moi .initiale{flex:none;width:56px;height:56px;border-radius:50%;background:var(--pin);color:var(--creme);display:flex;align-items:center;justify-content:center;font:500 28px/1 'Cormorant Garamond',serif}
+.moi p{margin:0 0 6px}.moi-nom{font-weight:600;color:var(--pin)}.moi-contact a{color:var(--pin);font-weight:600}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:44px;padding-bottom:44px;font-size:13px}
 footer b{font:300 26px/1 'Cormorant Garamond',serif;letter-spacing:.18em;text-transform:uppercase;color:var(--creme)}
 
@@ -428,7 +431,7 @@ legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-tra
 <section class="manif">
   <div class="wrap fade">
     <p class="sur">La maison Palmea</p>
-    <p class="grand">Nous avons supprimé les rendez-vous, les dossiers et les factures. Il reste <em>l'essentiel</em> : un logement impeccable, des voyageurs choyés, des revenus qui arrivent seuls.</p>
+    <p class="grand">Nous avons supprimé les rendez-vous, les dossiers et les papiers. Il reste <em>l'essentiel</em> : un logement impeccable, des voyageurs choyés, des revenus qui arrivent seuls.</p>
     <div class="filet"></div>
   </div>
 </section>
@@ -487,11 +490,11 @@ legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-tra
     </div>
     <div class="liste fade">
       <div><h3>Annonce & mise en valeur</h3><p>Rédaction, photographies, optimisation sur Airbnb et Booking.</p></div>
-      <div><h3>Prix ajustés à la saison</h3><p>Festival, MIPIM, été : vos tarifs suivent la demande.</p></div>
-      <div><h3>Accueil des voyageurs</h3><p>Arrivées autonomes, guide du logement, réponses à toute heure.</p></div>
-      <div><h3>Ménage & linge hôtelier</h3><p>Après chaque départ, par les professionnels de l'équipe CleanConnect.</p></div>
+      <div><h3>Prix conseillés</h3><p>Festival, MIPIM, été : chaque nuit a son prix conseillé, que vous validez.</p></div>
+      <div><h3>Accueil des voyageurs</h3><p>Arrivées autonomes, guide du logement, réponse en moins d'une heure de 8 h à 22 h.</p></div>
+      <div><h3>Ménage, linge et consommables</h3><p>Après chaque départ : ménage, linge lavé et remis en place, produits d'accueil réassortis.</p></div>
       <div><h3>Contrôle en photos</h3><p>Le logement prêt, pièce par pièce, dans votre espace.</p></div>
-      <div><h3>Revenus versés par Airbnb</h3><p>Notre part est prélevée par la plateforme. Aucune facture.</p></div>
+      <div><h3>Revenus versés par Airbnb</h3><p>Notre part est prélevée par la plateforme. Votre facture du mois arrive seule dans votre espace.</p></div>
     </div>
     <div class="avec">
       <figure class="fade"><img src="balcon.jpg" alt="Une voyageuse sur un balcon face à la mer, à Cannes" loading="lazy" style="object-position:50% 30%"></figure>
@@ -512,8 +515,8 @@ legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-tra
   <div class="wrap">
     <div class="tete fade">
       <p class="sur">Tarifs</p>
-      <h2 class="serif" id="t-tarifs">Une commission, <em>rien d'autre.</em></h2>
-      <p>Pas d'abonnement, pas de frais cachés. Seul le grand ménage de départ est facturé, une seule fois. Ensuite, le ménage entre deux séjours est payé par les voyageurs.</p>
+      <h2 class="serif" id="t-tarifs">Des tarifs clairs, <em>tout affichés.</em></h2>
+      <p>Pas d'abonnement, pas de frais cachés. Une commission sur vos revenus, un grand ménage de départ payé une seule fois, et un petit forfait consommables par séjour. Le ménage entre deux séjours est payé par les voyageurs.</p>
     </div>
     <div class="formules fade">
       <div class="formule">
@@ -533,26 +536,27 @@ legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-tra
         <ul>
           <li>Tout ce que comprend l'Essentielle</li>
           <li>Photographies professionnelles</li>
-          <li>Prix ajustés à chaque saison</li>
+          <li>Prix conseillés pour chaque nuit</li>
+          <li>Panier d'accueil à chaque séjour</li>
           <li>État des lieux en photos et rapport mensuel</li>
         </ul>
         <a class="btn" href="#estimer">Choisir Sérénité</a>
       </div>
     </div>
-    <p class="note">Exemple : une semaine à <b>600 €</b> pendant le Festival, vous gardez <b>480 €</b> avec l'Essentielle. Vous ne payez rien les mois sans réservation. <small>Hors frais de service Airbnb.</small></p>
+    <p class="note">Exemple : un mois de juin avec 18 nuits louées à 120 €, soit <b>2 160 €</b> : vous gardez <b>1 728 €</b> avec l'Essentielle. Vous ne payez rien les mois sans réservation. <small>Hors frais de service Airbnb et forfait consommables.</small></p>
     <div class="grille fade">
       <table>
         <caption>Ménage, réalisé avec l'équipe CleanConnect</caption>
-        <thead><tr><th>Logement</th><th>Grand ménage de départ<small>payé une fois par vous</small></th><th>Entre deux séjours<small>payé par les voyageurs</small></th></tr></thead>
+        <thead><tr><th>Logement</th><th>Grand ménage de départ<small>payé une fois par vous</small></th><th>Entre deux séjours<small>payé par les voyageurs</small></th><th>Produits<small>par séjour</small></th></tr></thead>
         <tbody>
-          <tr><td>Studio</td><td>140 €</td><td>60 €</td></tr>
-          <tr><td>T2</td><td>175 €</td><td>85 €</td></tr>
-          <tr><td>T3</td><td>245 €</td><td>105 €</td></tr>
-          <tr><td>T4 et plus</td><td>315 €</td><td>130 €</td></tr>
-          <tr><td>Maison</td><td>420 €</td><td>180 €</td></tr>
+          <tr><td>Studio</td><td>140 €</td><td>60 €</td><td>6 €</td></tr>
+          <tr><td>T2</td><td>175 €</td><td>85 €</td><td>6 €</td></tr>
+          <tr><td>T3</td><td>245 €</td><td>105 €</td><td>8 €</td></tr>
+          <tr><td>T4 et plus</td><td>315 €</td><td>130 €</td><td>8 €</td></tr>
+          <tr><td>Maison</td><td>420 €</td><td>180 €</td><td>10 €</td></tr>
         </tbody>
       </table>
-      <p>Grand ménage : nettoyage en profondeur, rafraîchissement et photos avant/après. Logement très encrassé : supplément sur devis, toujours annoncé avant intervention. Linge ou équipements à remplacer : sur devis, avant la signature.</p>
+      <p>Grand ménage : nettoyage en profondeur, rafraîchissement et photos avant/après. Logement très encrassé : supplément sur devis, toujours annoncé avant intervention. Linge ou équipements à remplacer : sur devis, avant la signature. Consommables : papier, savon, gel douche, produits d'entretien, café et thé, achetés et réassortis par nous à chaque ménage.</p>
     </div>
   </div>
 </section>
@@ -569,8 +573,12 @@ legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-tra
       <details><summary>Le grand ménage de départ est-il obligatoire ?</summary><p>Oui. Avant la première location, nos professionnels du ménage, en collaboration avec l'équipe CleanConnect, font un grand ménage et un rafraîchissement complet. C'est un forfait payé une seule fois : 140 € pour un studio, 175 € pour un T2, 245 € pour un T3, 315 € pour un T4 et plus, 420 € pour une maison. Si le logement est très encrassé, un supplément vous est proposé sur devis avant toute intervention.</p></details>
       <details><summary>Mes informations sont-elles en sécurité ?</summary><p>Oui. Vos loyers ne transitent jamais par nous : Airbnb vous les verse directement. Votre accès co-hôte se retire en un clic, et vos données ne sont jamais revendues.</p></details>
       <details><summary>Suis-je engagé sur une durée ?</summary><p>Non. Vous arrêtez quand vous voulez, avec un préavis de 30 jours.</p></details>
-      <details><summary>Comment est payée votre commission ?</summary><p>Sur Airbnb, la plateforme nous verse directement notre part de chaque réservation. Pour Booking, vous recevez une facture en fin de mois.</p></details>
-      <details><summary>Qui paie le ménage et le linge ?</summary><p>Les voyageurs, grâce aux frais de ménage affichés sur votre annonce : de 60 € pour un studio à 180 € pour une maison. Vous n'avancez rien.</p></details>
+      <details><summary>Comment est payée votre commission ?</summary><p>Sur Airbnb, la plateforme nous verse directement notre part de chaque réservation. Votre facture du mois, avec le détail, arrive automatiquement dans votre espace.</p></details>
+      <details><summary>Qui paie le ménage et le linge ?</summary><p>Les voyageurs, grâce aux frais de ménage affichés sur votre annonce : de 60 € pour un studio à 180 € pour une maison. Le linge est le vôtre : prévoyez deux jeux par lit, nous le lavons et le remettons en place à chaque départ.</p></details>
+      <details><summary>Et les produits d'accueil ?</summary><p>Papier toilette, savon, café… nous les achetons et les réassortons à chaque ménage, pour un forfait de 6 € à 10 € par séjour, ajouté à votre facture du mois.</p></details>
+      <details><summary>Qui décide des prix ?</summary><p>Vous. Notre outil calcule un prix conseillé pour chaque nuit (saison, week-ends, Festival, MIPIM…), et vous le validez.</p></details>
+      <details><summary>Et si un voyageur abîme quelque chose ?</summary><p>Nous le voyons au ménage suivant, photos à l'appui, et nous montons pour vous la demande de remboursement auprès d'Airbnb (garantie AirCover pour les hôtes).</p></details>
+      <details><summary>Et la taxe de séjour, le numéro d'enregistrement ?</summary><p>La taxe de séjour est collectée par Airbnb et reversée à la commune. Si votre commune exige un numéro d'enregistrement, nous vous aidons à l'obtenir en ligne.</p></details>
       <details><summary>Mon logement est petit, cela vous intéresse-t-il ?</summary><p>Oui. Studios, T2 et T3 reçoivent exactement le même soin qu'une villa.</p></details>
     </div>
   </div>
@@ -581,6 +589,14 @@ legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-tra
     <p class="sur">Commencer</p>
     <h2 class="serif" id="t-contact">Votre logement mérite <em>mieux qu'un dossier papier.</em></h2>
     <p class="intro">Une minute pour l'estimation, dix pour tout le reste. Nous vous répondons sous 24 h.</p>
+    <div class="moi">
+      <div class="initiale" aria-hidden="true">H</div>
+      <div>
+        <p class="moi-nom">Hélia, fondatrice de Palmea</p>
+        <p>J'habite Mandelieu-la-Napoule et je connais chaque quartier entre Cannes et Grasse. Une question avant de vous lancer ? Appelez-moi ou écrivez-moi.</p>
+        <p class="moi-contact"><a href="tel:+33744285687">07 44 28 56 87</a> · <a href="https://wa.me/33744285687">WhatsApp</a> · <a href="mailto:contact@palmea-conciergerie.fr">contact@palmea-conciergerie.fr</a></p>
+      </div>
+    </div>
     <p style="margin-top:40px"><a class="btn btn-pin" href="#estimer">Estimer mes revenus</a></p>
   </div>
 </section>
@@ -589,7 +605,7 @@ legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-tra
 <footer>
   <div class="wrap">
     <b>Palmea</b>
-    <span>Conciergerie 100 % digitale · Cannes et alentours</span>
+    <span>Conciergerie 100 % digitale · Cannes et alentours · 07 44 28 56 87 · SIRET 928 797 000 00017</span>
     <span><a href="mentions-legales.html">Mentions légales</a> · <a href="confidentialite.html">Confidentialité</a></span>
   </div>
 </footer>
