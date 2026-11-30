@@ -163,7 +163,8 @@ form .btn{grid-column:1/-1;margin-top:8px}
 .piege{position:absolute;left:-9999px}
 
 footer{background:var(--nuit);color:#B9C3BF}
-.moi{display:flex;gap:18px;align-items:flex-start;text-align:left;margin-left:auto;margin-right:auto;margin-top:36px;padding:22px;background:rgba(255,255,255,.55);border-radius:18px;max-width:620px}
+.moi{display:flex;flex-direction:column;gap:16px;align-items:stretch;text-align:left;margin-left:auto;margin-right:auto;margin-top:36px;padding:22px;background:rgba(255,255,255,.55);border-radius:18px;max-width:620px}
+.moi .portrait{width:100%;height:auto;border-radius:14px;display:block}
 .moi .initiale{flex:none;width:72px;height:72px;object-fit:cover;border-radius:50%;background:var(--pin);color:var(--creme);display:flex;align-items:center;justify-content:center;font:500 28px/1 'Cormorant Garamond',serif}
 .moi p{margin:0 0 6px}.moi-nom{font-weight:600;color:var(--pin)}.moi-contact a{color:var(--pin);font-weight:600}
 footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:20px;padding-top:44px;padding-bottom:44px;font-size:13px}
@@ -593,10 +594,10 @@ legend{padding:0;margin-bottom:14px;font-size:12px;letter-spacing:.28em;text-tra
     <h2 class="serif" id="t-contact">Votre logement mérite <em>mieux qu'un dossier papier.</em></h2>
     <p class="intro">Une minute pour l'estimation, dix pour tout le reste. Nous vous répondons sous 24 h.</p>
     <div class="moi">
-      <img class="initiale" src="helia.jpg" alt="Hélia, fondatrice de Palmea" width="72" height="72" loading="lazy">
+      <img class="portrait" src="helia-portrait.jpg" alt="Hélia, fondatrice de Palmea" width="960" height="614" loading="lazy">
       <div>
         <p class="moi-nom">Hélia, fondatrice de Palmea</p>
-        <p>J'habite Mandelieu-la-Napoule et je connais chaque quartier entre Cannes et Grasse. Une question avant de vous lancer ? Appelez-moi ou écrivez-moi.</p>
+        <p>J'habite Mandelieu-la-Napoule et je connais chaque quartier entre Cannes et Grasse. Une question avant de vous lancer&nbsp;? Appelez-moi ou écrivez-moi.</p>
         <p class="moi-contact"><a href="tel:+33744285687">07 44 28 56 87</a> · <a href="https://wa.me/33744285687">WhatsApp</a> · <a href="mailto:contact@palmea-conciergerie.fr">contact@palmea-conciergerie.fr</a></p>
       </div>
     </div>
